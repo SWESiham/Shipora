@@ -5,5 +5,30 @@ export interface SignUp {
     phone:string,
     country:string,
     password:string,
-    
+}
+export interface VerifyD {
+    email: string,
+    phone: string;
+}
+export type VerifyChannel = 'email' | 'mobile';
+
+export interface VerifyOtp {
+    email: string,
+    channel: VerifyChannel,
+    code:string,
+}
+export interface ResendOtp {
+    email: string;
+    target: VerifyChannel;
+}
+
+export interface VerifyOtpRes {
+  status: 'partial' | 'ACCOUNT_ACTIVATED';
+  message?: string;
+  next_channel?: VerifyChannel;
+  mobile_otp?: string;
+  user_id?: string;
+  email?: string;
+  company_id?: number;
+  is_company_admin?: boolean;
 }

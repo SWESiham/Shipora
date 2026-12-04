@@ -13,43 +13,46 @@
 }
 
 .auth-left-panel {
-  flex: 0 0 46%;
-  background: radial-gradient(circle at 50% 45%, #2563eb 0%, #173399 100%);
+  flex: 0 0 65%;
+  background: radial-gradient(circle at 38% 45%, #4E79FA 0%, #143495 75%);
   color: #ffffff;
-  padding: 64px 64px;
+  padding: 72px 64px 80px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
   text-align: left;
 }
 
 .brand-title-left {
-  font-size: 40px;
-  font-weight: 700;
-  margin-bottom: 32px;
+  font-size: 45px;
+  font-weight: 600;
+  margin-bottom: 30px;
   letter-spacing: -0.5px;
+  line-height: 1.15;
 }
 
 .hero-headline {
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 100;
+  margin-bottom: 40px;
+  max-width: 450px;
 }
 
 .hero-paragraph {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 22px;
-  max-width: 460px;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 50px;
+  max-width: 500px;
 }
 
 .hero-cta-line {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   color: #ffffff;
-  margin-top: 4px;
+  margin-top: 8px;
+  max-width: 390px;
 }
 
 .auth-right-panel {
@@ -58,7 +61,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px 32px;
+  padding: 32px;
 }
 
 @media (max-width: 960px) {

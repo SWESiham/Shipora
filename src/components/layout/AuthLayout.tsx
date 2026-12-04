@@ -12,7 +12,8 @@ export const AuthLayout = () => {
           <h2 className="hero-headline">Ready for Your Biggest Season Yet</h2>
           <p className="hero-paragraph">
             The tools you need to ship faster and deliver with confidence are
-            here. Manage your shipments from one place, compare carriers, track
+            here.
+            <br/> Manage your shipments from one place, compare carriers, track
             orders in real time, and keep your operations moving without the
             hassle.
           </p>
