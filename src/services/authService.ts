@@ -27,8 +27,8 @@ export const login = async(payload:loginData)=>{
 }
 
 export const requsetPassword = async (email:string)=> {
-  const res_url = `${window.location.origin}/reset-password`;
-  const res = await api.post('/auth/password/request', { email, res_url });
+  const reset_url = `${window.location.origin}/reset-password`;
+  const res = await api.post('/auth/password/request', { email, reset_url });
   return res.data;
 }
 

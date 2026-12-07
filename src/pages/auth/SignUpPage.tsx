@@ -250,7 +250,7 @@ export const SignUpPage = () => {
 
         <div className="form-group">
           <label className="form-label" htmlFor="phone">
-            Phone number <strong>(include country code)</strong>
+            Phone number
           </label>
           <input
             id="phone"
