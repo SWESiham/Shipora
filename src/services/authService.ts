@@ -1,5 +1,5 @@
 import {api} from './api';
-import type { SignUp, VerifyOtp, VerifyOtpRes, ResendOtp } from '../types/auth.types';
+import type { SignUp, VerifyOtp, VerifyOtpRes, ResendOtp, loginData } from '../types/auth.types';
 const REGISTER = import.meta.env.VITE_FLOW_REGISTER_ID;
 const VERIFY = import.meta.env.VITE_FLOW_VERIFY_OTP_ID;
 
@@ -18,5 +18,21 @@ export const resendOTP = async (payload:ResendOtp) => {
     action: 'resend',
     ...payload,
   });
+  return res.data;
+}
+
+export const login = async(payload:loginData)=>{
+  const res = await api.post('/auth/login', payload);
+  return res.data.data;  // token in it ?
+}
+
+export const requsetPassword = async (email:string)=> {
+  const res_url = `${window.location.origin}/reset-password`;
+  const res = await api.post('/auth/password/request', { email, res_url });
+  return res.data;
+}
+
+export const resetPassword = async (token: string, password: string) => {
+  const res = await api.post('/auth/password/reset',{token, password})
   return res.data;
 }

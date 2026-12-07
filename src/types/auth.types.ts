@@ -32,3 +32,8 @@ export interface VerifyOtpRes {
   company_id?: number;
   is_company_admin?: boolean;
 }
+export interface loginData {
+    email:string;
+    password: string;
+
+}
