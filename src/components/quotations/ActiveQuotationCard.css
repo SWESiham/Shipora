@@ -1,0 +1,20 @@
+.quote-card { display: flex; flex-direction: column; padding: 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); color: #111827; font-family: 'Poppins', sans-serif; text-align: left; }
+.quote-card__top, .quote-card__meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.quote-card__top > div, .quote-card__meta > div, .quote-card__route > div:not(.quote-card__line) { display: flex; flex-direction: column; gap: 4px; }
+.quote-card__label { display: flex; align-items: center; gap: 6px; color: #64748b; font-size: 13px; }
+.quote-card__id { font: 500 18px 'DM Mono', monospace; }
+.quote-card__status { min-width: 104px; padding: 4px 14px; border-radius: 999px; background: #1d4ed8; color: #fff; font-size: 13px; text-align: center; }
+.quote-card__mode { align-self: flex-start; margin-top: 18px; padding: 4px 12px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 500; }
+.quote-card__route { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding-bottom: 28px; border-bottom: 1px solid #e2e8f0; }
+.quote-card__route strong { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; }
+.quote-card__route span { color: #64748b; font-size: 12px; }
+.quote-card__destination { align-items: flex-end; }
+.quote-card__line { flex: 1; display: flex; align-items: center; color: #1d4ed8; }
+.quote-card__line::before { content: ''; flex: 1; height: 1px; background: #cbd5e1; }
+.quote-card__line svg { margin-left: -6px; }
+.quote-card__meta { margin-top: 22px; align-items: flex-end; font-size: 14px; }
+.quote-card__meta .quote-card__total { align-items: flex-end; }
+.quote-card__total strong { color: #1d4ed8; font: 500 20px 'DM Mono', monospace; }
+.quote-card__button { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 20px; padding: 11px; border: 1.5px solid #2563eb; border-radius: 999px; color: #1d4ed8; font-size: 15px; font-weight: 500; text-decoration: none; }
+.quote-card__button:hover { background: #eff6ff; }
+.quote-card__button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }

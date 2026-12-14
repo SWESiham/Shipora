@@ -36,12 +36,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   );
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const clearSession = useCallback(() => {
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("refresh_token");
-    setAccessToken(null);
-    setUser(null);
-  }, []);
+const clearSession = useCallback(() => {
+  localStorage.removeItem("access_token");
+  localStorage.removeItem("refresh_token");
+  localStorage.removeItem("token");
+  setAccessToken(null);
+  setUser(null);
+}, []);
 
   const fetchCurrentUser = useCallback(
     async (token: string) => {

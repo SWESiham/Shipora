@@ -86,6 +86,7 @@ export const ResetPassword = () => {
             <input
               id="new-pass"
               type={showPass ? "text" : "password"}
+              style={{ width: "100%", boxSizing: "border-box" }}
               placeholder="Enter Password"
               className={errors.password ? "input-error" : ""}
               {...register("password")}
@@ -110,6 +111,7 @@ export const ResetPassword = () => {
             <input
               id="confirm-pass"
               type={showConfirm ? "text" : "password"}
+              style={{ width: "100%", boxSizing: "border-box" }}
               placeholder="Re-Enter Password"
               className={errors.confirmPassword ? "input-error" : ""}
               {...register("confirmPassword")}
