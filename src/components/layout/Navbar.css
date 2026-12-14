@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap');
+
+.navbar { position: sticky; top: 0; z-index: 50; background: #f3f3f3; font-family: 'Poppins', sans-serif; }
+.navbar *, .navbar *::before { box-sizing: border-box; }
+.navbar__inner { max-width: 1440px; height: 80px; margin: 0 auto; padding: 0 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.navbar__brand { display: flex; align-items: center; gap: 8px; color: #1d4ed8; font-size: 28px; font-weight: 700; text-decoration: none; }
+.navbar__links { display: flex; gap: 8px; }
+.nav-link { padding: 8px 14px; border-radius: 8px; color: #111827; font-size: 15px; text-decoration: none; }
+.nav-link:hover { color: #1d4ed8; }
+.nav-link--active { background: #eff6ff; color: #1d4ed8; font-weight: 500; }
+.navbar__actions, .navbar__auth { display: flex; align-items: center; gap: 20px; }
+.nav-button { min-width: 100px; padding: 9px 20px; border-radius: 8px; background: #1d4ed8; color: #fff; font-size: 14px; font-weight: 500; text-align: center; text-decoration: none; }
+.nav-button:hover { background: #1e40af; }
+.navbar__user { position: relative; }
+.navbar__pill { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border: 1px solid #e2e8f0; border-radius: 999px; background: transparent; color: #111827; font: 500 14px 'Poppins', sans-serif; cursor: pointer; }
+.navbar__avatar { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #1d4ed8; color: #fff; font-size: 13px; font-weight: 600; }
+.navbar__dropdown { position: absolute; top: calc(100% + 8px); right: 0; width: 210px; padding: 6px; display: flex; flex-direction: column; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12); }
+.navbar__dropdown a, .navbar__dropdown button, .navbar__drawer-account > a:not(.nav-button), .navbar__drawer-account > button { padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: #111827; font: 14px 'Poppins', sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.navbar__dropdown a:hover, .navbar__dropdown button:hover { background: #eff6ff; color: #1d4ed8; }
+.navbar__burger { display: none; place-items: center; width: 40px; height: 40px; border: 1px solid #e2e8f0; border-radius: 10px; background: transparent; color: #1d4ed8; cursor: pointer; }
+.navbar__drawer { display: none; }
+.navbar a:focus-visible, .navbar button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+@media (max-width: 1240px) {
+  .navbar__inner { padding: 0 24px; }
+  .navbar__links { gap: 0; }
+  .nav-link { padding: 8px; font-size: 13px; }
+  .navbar__actions, .navbar__auth { gap: 8px; }
+  .navbar__name { display: none; }
+}
+
+@media (max-width: 919px) {
+  .navbar__inner { height: 64px; padding: 0 20px; }
+  .navbar__brand { font-size: 24px; }
+  .navbar__links, .navbar__auth, .navbar__dropdown { display: none; }
+  .navbar__pill { padding: 0; border: 0; }
+  .navbar__pill svg { display: none; }
+  .navbar__burger { display: grid; }
+  .navbar__drawer { position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 64px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 12px 20px 20px; background: #fff; box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12); }
+  .navbar__drawer-account { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+}

@@ -35,7 +35,7 @@ export const LoginPage = () => {
       });
 
       await saveAuthToken(tokens.access_token, tokens.refresh_token);
-      navigate("/dashboard");
+      navigate("/");
     } catch (err: unknown) {
       if (axios.isAxiosError(err) && err.response?.status === 401) {
         setServerError("Invalid email or password");
@@ -81,6 +81,7 @@ export const LoginPage = () => {
               <input
                 id="login-password"
                 type={showPassword ? "text" : "password"}
+                style={{ width: "100%", boxSizing: "border-box" }}
                 placeholder="At least 8 characters"
                 className={errors.password ? "input-error" : ""}
                 {...register("password")}
