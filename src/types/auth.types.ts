@@ -7,8 +7,9 @@ export interface SignUp {
     password:string,
 }
 export interface VerifyD {
-    email: string,
-    phone: string;
+  email: string;
+  phone: string;
+  password?: string;
 }
 export type VerifyChannel = 'email' | 'mobile';
 
@@ -20,6 +21,7 @@ export interface VerifyOtp {
 export interface ResendOtp {
     email: string;
     target: VerifyChannel;
+    last_sent_at?: string;
 }
 
 export interface VerifyOtpRes {

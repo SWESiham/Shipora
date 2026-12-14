@@ -3,7 +3,9 @@ import { useNavigate, useLocation } from "react-router-dom";
 import type { VerifyD } from "../../types/auth.types";
 import OtpInput from "react-otp-input";
 import axios from "axios";
-import { resendOTP, verify } from "../../services/authService";
+import { login, resendOTP, verify } from "../../services/authService";
+import { useAuth } from "../../context/AuthContext";
+import { useOtpTimers } from "../../hooks/useOtpTimers";
 import "./VerifyOtpPage.css";
 
 type VerifyStep =
@@ -15,16 +17,27 @@ type VerifyStep =
 export const VerifyOtpPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { saveAuthToken } = useAuth();
 
   const rState = location.state as VerifyD | null;
   const email = rState?.email || "";
   const phone = rState?.phone || "";
+  const password = rState?.password || "";
 
   const [step, setStep] = useState<VerifyStep>("email-input");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [otp, setOtp] = useState("");
+  const [lastSentAt, setLastSentAt] = useState<string>(() =>
+    new Date().toISOString()
+  );
+  const [autoLoggedIn, setAutoLoggedIn] = useState(false);
+
+  const { isOtpExpired, resendSeconds, canResend, resetTimers } = useOtpTimers(
+    180,
+    30
+  );
 
   useEffect(() => {
     if (!email) {
@@ -41,6 +54,10 @@ export const VerifyOtpPage = () => {
 
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isOtpExpired) {
+      setError("Verification code has expired. Please request a new one.");
+      return;
+    }
     if (otp.length < 6) {
       setError("Wrong OTP");
       return;
@@ -62,6 +79,20 @@ export const VerifyOtpPage = () => {
         setStep("email-success");
       } else if (res.status === "ACCOUNT_ACTIVATED") {
         setOtp("");
+
+        if (password) {
+          try {
+            const tokens = await login({
+              email: email.trim().toLowerCase(),
+              password,
+            });
+            await saveAuthToken(tokens.access_token, tokens.refresh_token);
+            setAutoLoggedIn(true);
+          } catch {
+            setAutoLoggedIn(false);
+          }
+        }
+
         setStep("account-activated");
       } else {
         setError(res.message || "Wrong OTP");
@@ -85,15 +116,24 @@ export const VerifyOtpPage = () => {
     setOtp("");
     setError(null);
     setSuccessMsg(null);
+    setLastSentAt(new Date().toISOString());
+    resetTimers();
     setStep("mobile-input");
   };
 
   const handleResend = async () => {
+    if (!canResend || isLoading) return;
     try {
       setError(null);
       setSuccessMsg(null);
-      await resendOTP({ email, target: currentChannel });
+      await resendOTP({
+        email,
+        target: currentChannel,
+        last_sent_at: lastSentAt,
+      });
       setOtp("");
+      setLastSentAt(new Date().toISOString());
+      resetTimers();
       setSuccessMsg(
         `A new code has been sent to your ${currentChannel === "email" ? "email" : "phone"}.`
       );
@@ -148,9 +188,11 @@ export const VerifyOtpPage = () => {
           <button
             type="button"
             className="btn-primary-pill"
-            onClick={() => navigate("/login")}
+            onClick={() =>
+              navigate(autoLoggedIn ? "/" : "/login", { replace: true })
+            }
           >
-            Go to Login
+            {autoLoggedIn ? "Continue" : "Go to Login"}
           </button>
         </>
       )}
@@ -184,7 +226,7 @@ export const VerifyOtpPage = () => {
             <button
               type="submit"
               className="btn-primary-pill"
-              disabled={isLoading}
+              disabled={isLoading || isOtpExpired}
             >
               {isLoading ? "Verifying..." : "Verify"}
             </button>
@@ -196,9 +238,9 @@ export const VerifyOtpPage = () => {
               type="button"
               className="resend-btn"
               onClick={handleResend}
-              disabled={isLoading}
+              disabled={isLoading || !canResend}
             >
-              Resend
+              {canResend ? "Resend" : `Resend (${resendSeconds}s)`}
             </button>
           </div>
 

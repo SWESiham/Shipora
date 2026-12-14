@@ -144,7 +144,11 @@ export const SignUpPage = () => {
       };
       await cRegister(payload);
       navigate("/verify-otp", {
-        state: { email: values.email, phone: values.phone ,channel:'email'},
+        state: {
+          email: values.email.trim().toLowerCase(),
+          phone: values.phone,
+          password: values.password,
+        },
       });
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
